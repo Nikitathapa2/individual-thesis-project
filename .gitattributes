@@ -1,0 +1,12 @@
+# Never rewrite line endings - committed files stay byte-identical everywhere.
+* -text
+
+# Data artefacts: treat as binary so Git never diffs or converts them.
+*.db   binary
+*.png  binary
+*.jpg  binary
+
+# Keep generated/vendored files out of language statistics and diffs.
+app/web/package-lock.json  linguist-generated=true
+data/**                    linguist-generated=true
+results/all_predictions.csv linguist-generated=true
