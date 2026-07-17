@@ -35,3 +35,24 @@ _load_dotenv()
 # file at the project root (see .env.example). No secret is committed to source.
 YOUTUBE_API_KEY = os.environ.get("YOUTUBE_API_KEY", "")
 
+# --- Collection settings ------------------------------------------------------
+# Search terms used to FIND Nepal-protest videos (2020-2024). Tune freely.
+# NOTE: these define the ORIGINAL 2020-2024 collection. Do not add 2025 terms
+# here; the 2025 Gen-Z wave has its own dedicated settings below so the first
+# collection stays reproducible.
+SEARCH_QUERIES = [
+    "Nepal protest 2020",
+    "Nepal Gen Z protest",
+    "Enough is Enough Nepal",
+    "No Not Again Nepal",
+    "Nepal andolan",
+    "Maitighar protest",
+    "Baluwatar protest Nepal",
+]
+
+# Optionally pin specific video IDs (the part after watch?v= in a YouTube URL).
+# If this list is non-empty, the collector uses these INSTEAD of searching.
+VIDEO_IDS = [
+    # "dQw4w9WgXcQ",
+]
+
