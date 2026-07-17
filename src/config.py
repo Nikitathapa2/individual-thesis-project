@@ -56,3 +56,8 @@ VIDEO_IDS = [
     # "dQw4w9WgXcQ",
 ]
 
+MAX_VIDEOS_PER_QUERY = 15      # how many videos to pull per search term
+MAX_COMMENTS_PER_VIDEO = 500   # cap comments per video (keeps quota in check)
+PUBLISHED_AFTER = "2020-01-01T00:00:00Z"
+PUBLISHED_BEFORE = "2025-01-01T00:00:00Z"
+
