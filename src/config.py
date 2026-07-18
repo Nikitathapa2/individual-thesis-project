@@ -61,3 +61,14 @@ MAX_COMMENTS_PER_VIDEO = 500   # cap comments per video (keeps quota in check)
 PUBLISHED_AFTER = "2020-01-01T00:00:00Z"
 PUBLISHED_BEFORE = "2025-01-01T00:00:00Z"
 
+# --- File paths ---------------------------------------------------------------
+HERE = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.dirname(HERE)
+DATA_DIR = os.path.join(PROJECT_ROOT, "data")
+RAW_DIR = os.path.join(DATA_DIR, "raw")
+CLEAN_DIR = os.path.join(DATA_DIR, "clean")
+
+RAW_COMMENTS_CSV = os.path.join(RAW_DIR, "raw_comments.csv")
+RAW_COMMENTS_2025_CSV = os.path.join(RAW_DIR, "raw_comments_2025.csv")
+CLEAN_COMMENTS_CSV = os.path.join(CLEAN_DIR, "clean_comments.csv")
+
