@@ -61,6 +61,24 @@ MAX_COMMENTS_PER_VIDEO = 500   # cap comments per video (keeps quota in check)
 PUBLISHED_AFTER = "2020-01-01T00:00:00Z"
 PUBLISHED_BEFORE = "2025-01-01T00:00:00Z"
 
+# --- 2025 Gen-Z protest collection (added extension) --------------------------
+# The September 2025 youth-led uprising is collected separately, with its own
+# search terms and its own date window (2025 into 2026), then MERGED with the
+# original raw file. Keeping it separate means the original collection above is
+# untouched and the existing 2,000 labels stay linked to their comments.
+SEARCH_QUERIES_2025 = [
+    "Nepal Gen Z protest 2025",
+    "Nepal Gen Z protest",
+    "Nepal protest 2025",
+    "Nepal social media ban protest",
+    "Nepal Gen Z andolan",
+    "Nepal youth protest September 2025",
+    "Kathmandu protest 2025",
+    "Nepal Gen Z revolution 2025",
+]
+PUBLISHED_AFTER_2025 = "2025-01-01T00:00:00Z"
+PUBLISHED_BEFORE_2025 = "2026-07-14T00:00:00Z"
+
 # --- File paths ---------------------------------------------------------------
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(HERE)
