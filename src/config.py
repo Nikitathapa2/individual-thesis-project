@@ -79,6 +79,21 @@ SEARCH_QUERIES_2025 = [
 PUBLISHED_AFTER_2025 = "2025-01-01T00:00:00Z"
 PUBLISHED_BEFORE_2025 = "2026-07-14T00:00:00Z"
 
+# --- Cleaning settings (Stage 2) ----------------------------------------------
+# A comment must have at least this many characters AFTER cleaning to be kept.
+MIN_CHARS = 10
+# ...and at least this many alphabetic "words" (filters emoji/number-only spam).
+MIN_ALPHA_WORDS = 2
+
+# Videos whose TITLE contains any of these terms are off-topic (the search for
+# "Gen Z protest" pulled in Kenya / Bangladesh / Tibet protests). Comments from
+# those videos are dropped. Case-insensitive substring match.
+OFFTOPIC_TITLE_TERMS = [
+    "kenya", "kenyan", "ruto", "gachagua", "raila", "kdf", "owidi",
+    "bunge", "financebill", "finance bill", "nairobi",
+    "bangladesh", "tibet", "china news", "ukraine", "pakistan",
+]
+
 # --- File paths ---------------------------------------------------------------
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(HERE)
