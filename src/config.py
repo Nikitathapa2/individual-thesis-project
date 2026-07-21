@@ -92,6 +92,8 @@ OFFTOPIC_TITLE_TERMS = [
     "kenya", "kenyan", "ruto", "gachagua", "raila", "kdf", "owidi",
     "bunge", "financebill", "finance bill", "nairobi",
     "bangladesh", "tibet", "china news", "ukraine", "pakistan",
+    # Other countries' 2025 Gen-Z protest waves, kept out so the data stays Nepal-only.
+    "indonesia", "jakarta", "madagascar", "philippines", "morocco", "peru",
 ]
 
 # --- File paths ---------------------------------------------------------------
