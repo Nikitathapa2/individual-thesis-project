@@ -35,3 +35,75 @@ _load_dotenv()
 # file at the project root (see .env.example). No secret is committed to source.
 YOUTUBE_API_KEY = os.environ.get("YOUTUBE_API_KEY", "")
 
+# --- Collection settings ------------------------------------------------------
+# Search terms used to FIND Nepal-protest videos (2020-2024). Tune freely.
+# NOTE: these define the ORIGINAL 2020-2024 collection. Do not add 2025 terms
+# here; the 2025 Gen-Z wave has its own dedicated settings below so the first
+# collection stays reproducible.
+SEARCH_QUERIES = [
+    "Nepal protest 2020",
+    "Nepal Gen Z protest",
+    "Enough is Enough Nepal",
+    "No Not Again Nepal",
+    "Nepal andolan",
+    "Maitighar protest",
+    "Baluwatar protest Nepal",
+]
+
+# Optionally pin specific video IDs (the part after watch?v= in a YouTube URL).
+# If this list is non-empty, the collector uses these INSTEAD of searching.
+VIDEO_IDS = [
+    # "dQw4w9WgXcQ",
+]
+
+MAX_VIDEOS_PER_QUERY = 15      # how many videos to pull per search term
+MAX_COMMENTS_PER_VIDEO = 500   # cap comments per video (keeps quota in check)
+PUBLISHED_AFTER = "2020-01-01T00:00:00Z"
+PUBLISHED_BEFORE = "2025-01-01T00:00:00Z"
+
+# --- 2025 Gen-Z protest collection (added extension) --------------------------
+# The September 2025 youth-led uprising is collected separately, with its own
+# search terms and its own date window (2025 into 2026), then MERGED with the
+# original raw file. Keeping it separate means the original collection above is
+# untouched and the existing 2,000 labels stay linked to their comments.
+SEARCH_QUERIES_2025 = [
+    "Nepal Gen Z protest 2025",
+    "Nepal Gen Z protest",
+    "Nepal protest 2025",
+    "Nepal social media ban protest",
+    "Nepal Gen Z andolan",
+    "Nepal youth protest September 2025",
+    "Kathmandu protest 2025",
+    "Nepal Gen Z revolution 2025",
+]
+PUBLISHED_AFTER_2025 = "2025-01-01T00:00:00Z"
+PUBLISHED_BEFORE_2025 = "2026-07-14T00:00:00Z"
+
+# --- Cleaning settings (Stage 2) ----------------------------------------------
+# A comment must have at least this many characters AFTER cleaning to be kept.
+MIN_CHARS = 10
+# ...and at least this many alphabetic "words" (filters emoji/number-only spam).
+MIN_ALPHA_WORDS = 2
+
+# Videos whose TITLE contains any of these terms are off-topic (the search for
+# "Gen Z protest" pulled in Kenya / Bangladesh / Tibet protests). Comments from
+# those videos are dropped. Case-insensitive substring match.
+OFFTOPIC_TITLE_TERMS = [
+    "kenya", "kenyan", "ruto", "gachagua", "raila", "kdf", "owidi",
+    "bunge", "financebill", "finance bill", "nairobi",
+    "bangladesh", "tibet", "china news", "ukraine", "pakistan",
+    # Other countries' 2025 Gen-Z protest waves, kept out so the data stays Nepal-only.
+    "indonesia", "jakarta", "madagascar", "philippines", "morocco", "peru",
+]
+
+# --- File paths ---------------------------------------------------------------
+HERE = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.dirname(HERE)
+DATA_DIR = os.path.join(PROJECT_ROOT, "data")
+RAW_DIR = os.path.join(DATA_DIR, "raw")
+CLEAN_DIR = os.path.join(DATA_DIR, "clean")
+
+RAW_COMMENTS_CSV = os.path.join(RAW_DIR, "raw_comments.csv")
+RAW_COMMENTS_2025_CSV = os.path.join(RAW_DIR, "raw_comments_2025.csv")
+CLEAN_COMMENTS_CSV = os.path.join(CLEAN_DIR, "clean_comments.csv")
+
