@@ -28,3 +28,25 @@ historical comment corpus and over a live news feed.
 | **Deployed** | MuRIL, served to a React dashboard through FastAPI |
 | **Live monitor** | RSS + NewsAPI ingested every 20 min, auto-classified, geocoded and mapped |
 | **Coverage** | 2020–2024 protest cycles **and** the September 2025 Gen-Z uprising |
+
+## 1 &nbsp;·&nbsp; Data collection & cleaning
+
+```powershell
+python src/01_collect_youtube.py    # 2020–2024 window
+python src/01b_collect_2025.py      # 2025 Gen-Z uprising, merged into the same file
+python src/02_clean.py
+```
+
+Comments are pulled from Nepal protest videos with the YouTube Data API. The
+2025 wave is collected by a **separate script with its own search terms and
+date window**, then merged into the main raw file de-duplicated by
+`comment_id` — so the original 2020–2024 collection is never re-pulled and
+existing labels stay attached to their comments.
+
+Cleaning drops duplicates, emoji/number-only spam, comments under 10
+characters, and anything from off-topic videos. That last filter matters more
+than it sounds: searching for *"Gen Z protest"* pulls in the Kenyan,
+Bangladeshi, Indonesian, Malagasy and Filipino protest waves, all of which are
+excluded by title term so the corpus stays Nepal-only.
+
+**18,306 raw → 13,301 clean.**
