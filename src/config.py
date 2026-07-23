@@ -113,3 +113,7 @@ TRAIN_CSV = os.path.join(SPLITS_DIR, "train.csv")
 VAL_CSV = os.path.join(SPLITS_DIR, "val.csv")
 TEST_CSV = os.path.join(SPLITS_DIR, "test.csv")
 
+# --- Labeling settings (Stage 3) ----------------------------------------------
+TARGET_LABELS = 3000   # how many comments to hand-label
+LABEL_SEED = 42        # fixed shuffle so the labeling order is stable on resume
+
