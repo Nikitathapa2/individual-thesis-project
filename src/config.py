@@ -117,3 +117,9 @@ TEST_CSV = os.path.join(SPLITS_DIR, "test.csv")
 TARGET_LABELS = 3000   # how many comments to hand-label
 LABEL_SEED = 42        # fixed shuffle so the labeling order is stable on resume
 
+# --- Split settings (Stage 4) -------------------------------------------------
+SPLIT_SEED = 42
+VAL_FRAC = 0.15        # validation share
+TEST_FRAC = 0.15       # test share (locked away until final evaluation)
+# train share is the remainder (0.70)
+
