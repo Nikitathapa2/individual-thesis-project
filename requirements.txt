@@ -1,2 +1,7 @@
 # Stage 1 - data collection
 google-api-python-client>=2.0
+
+# Stage 2-4 - cleaning, preprocessing, baseline
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
