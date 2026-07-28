@@ -50,3 +50,29 @@ Bangladeshi, Indonesian, Malagasy and Filipino protest waves, all of which are
 excluded by title term so the corpus stays Nepal-only.
 
 **18,306 raw → 13,301 clean.**
+
+## 2 &nbsp;·&nbsp; Annotation & preprocessing
+
+```powershell
+python src/03_label.py        # resumable: stop and restart any time
+python src/04_preprocess.py
+```
+
+`03_label.py` walks a fixed, seeded shuffle of the clean corpus and writes each
+decision immediately, so annotation can be stopped and resumed without losing
+position or changing which comment comes next.
+
+**2,500 comments** were labelled Protest / Non-Protest. To check the labels are
+reproducible rather than arbitrary, 120 were re-annotated blind from the text
+alone and compared against the stored labels:
+
+| Reliability check | Value |
+|---|---|
+| Raw agreement | 0.925 |
+| **Cohen's κ** | **0.810** |
+| Stored protest rate | 28.3% |
+| Re-annotation protest rate | 25.8% |
+
+Preprocessing normalises the text (URLs, repeated characters, casing) and makes
+a **stratified** 70/15/15 split — 1,750 train / 375 validation / 375 test —
+with the test set untouched until the final evaluation.

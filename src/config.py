@@ -102,8 +102,24 @@ PROJECT_ROOT = os.path.dirname(HERE)
 DATA_DIR = os.path.join(PROJECT_ROOT, "data")
 RAW_DIR = os.path.join(DATA_DIR, "raw")
 CLEAN_DIR = os.path.join(DATA_DIR, "clean")
+LABELED_DIR = os.path.join(DATA_DIR, "labeled")
+SPLITS_DIR = os.path.join(DATA_DIR, "splits")
 
 RAW_COMMENTS_CSV = os.path.join(RAW_DIR, "raw_comments.csv")
 RAW_COMMENTS_2025_CSV = os.path.join(RAW_DIR, "raw_comments_2025.csv")
 CLEAN_COMMENTS_CSV = os.path.join(CLEAN_DIR, "clean_comments.csv")
+LABELED_CSV = os.path.join(LABELED_DIR, "labeled.csv")
+TRAIN_CSV = os.path.join(SPLITS_DIR, "train.csv")
+VAL_CSV = os.path.join(SPLITS_DIR, "val.csv")
+TEST_CSV = os.path.join(SPLITS_DIR, "test.csv")
+
+# --- Labeling settings (Stage 3) ----------------------------------------------
+TARGET_LABELS = 3000   # how many comments to hand-label
+LABEL_SEED = 42        # fixed shuffle so the labeling order is stable on resume
+
+# --- Split settings (Stage 4) -------------------------------------------------
+SPLIT_SEED = 42
+VAL_FRAC = 0.15        # validation share
+TEST_FRAC = 0.15       # test share (locked away until final evaluation)
+# train share is the remainder (0.70)
 
