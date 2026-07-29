@@ -5,3 +5,10 @@ google-api-python-client>=2.0
 pandas>=2.0
 numpy>=1.24
 scikit-learn>=1.3
+
+# Stage 5 - transformers (MuRIL / XLM-R fine-tuning)
+# NOTE: install the CUDA build of torch separately so it uses the RTX 4050:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu121
+torch>=2.0
+transformers>=4.40
+datasets>=2.18
