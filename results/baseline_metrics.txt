@@ -1,0 +1,30 @@
+BASELINE: TF-IDF (word 1-2 + char 2-5) + Logistic Regression
+train size = 1750
+
+=== VALIDATION (F1 = 0.721) ===
+              precision    recall  f1-score   support
+
+ Non-Protest      0.869     0.879     0.874       257
+     Protest      0.730     0.712     0.721       118
+
+    accuracy                          0.827       375
+   macro avg      0.800     0.796     0.798       375
+weighted avg      0.826     0.827     0.826       375
+
+confusion matrix [rows=true, cols=pred]:
+[[226  31]
+ [ 34  84]]
+
+=== TEST (F1 = 0.777) ===
+              precision    recall  f1-score   support
+
+ Non-Protest      0.904     0.883     0.894       257
+     Protest      0.758     0.797     0.777       118
+
+    accuracy                          0.856       375
+   macro avg      0.831     0.840     0.835       375
+weighted avg      0.858     0.856     0.857       375
+
+confusion matrix [rows=true, cols=pred]:
+[[227  30]
+ [ 24  94]]
