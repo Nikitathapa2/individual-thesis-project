@@ -123,3 +123,20 @@ VAL_FRAC = 0.15        # validation share
 TEST_FRAC = 0.15       # test share (locked away until final evaluation)
 # train share is the remainder (0.70)
 
+# --- Transformer settings (Stage 6) -------------------------------------------
+MURIL_MODEL = "google/muril-base-cased"   # primary (good at Romanized Nepali)
+XLMR_MODEL = "xlm-roberta-base"           # secondary / fallback
+MAX_LEN = 128          # tweets/comments are short
+TRAIN_EPOCHS = 5       # fewer epochs -> less over-confident/saturated probabilities
+TRAIN_BATCH = 8        # small batch keeps VRAM + peak power low (laptop GPU safety)
+EVAL_BATCH = 16
+# NOTE: both MuRIL (110M) and XLM-R (270M) fine-tune on the 6 GB GPU using the
+# Adafactor optimizer (see OPTIMIZER below), which needs far less VRAM than AdamW.
+INFER_BATCH = 8        # Stage 7 inference batch (small = low, stable VRAM on 6 GB)
+LEARNING_RATE = 3e-5   # raised from 2e-5 so it actually learns
+WEIGHT_DECAY = 0.01
+WARMUP_RATIO = 0.1
+# Label smoothing stops the model from collapsing to ~0/1 outputs, so different
+# comments get genuinely different (graded) probabilities instead of ~97%/~1%.
+LABEL_SMOOTHING = 0.1
+
