@@ -140,3 +140,15 @@ WARMUP_RATIO = 0.1
 # comments get genuinely different (graded) probabilities instead of ~97%/~1%.
 LABEL_SMOOTHING = 0.1
 
+# Cap GPU memory use to leave headroom (helps avoid driver "GPU is lost" trips
+# on the 6 GB laptop card). 0.7 = use at most ~70% of VRAM.
+GPU_MEM_FRACTION = 0.7
+# Pause between GPU steps so the card isn't pegged at 100% continuously (keeps
+# power draw and temperature down, which is what trips the laptop into a restart).
+GPU_BREATHE_SECONDS = 0.05
+
+# Optimizer for transformer fine-tuning. Adafactor is used instead of AdamW
+# because AdamW keeps two full-size optimizer states per parameter, which makes
+# the 270M XLM-R run out of the 6 GB VRAM. Adafactor stores a tiny factored state
+# instead, so XLM-R fits on the GPU. Both models use it so the comparison is fair.
+OPTIMIZER = "adafactor"
