@@ -1,0 +1,30 @@
+TRANSFORMER: xlm-roberta-base
+train size = 1750
+
+=== VALIDATION (F1 = 0.697) ===
+              precision    recall  f1-score   support
+
+ Non-Protest      0.867     0.840     0.854       257
+     Protest      0.675     0.720     0.697       118
+
+    accuracy                          0.803       375
+   macro avg      0.771     0.780     0.775       375
+weighted avg      0.807     0.803     0.804       375
+
+confusion matrix [rows=true, cols=pred]:
+[[216  41]
+ [ 33  85]]
+
+=== TEST (F1 = 0.721) ===
+              precision    recall  f1-score   support
+
+ Non-Protest      0.880     0.852     0.866       257
+     Protest      0.698     0.746     0.721       118
+
+    accuracy                          0.819       375
+   macro avg      0.789     0.799     0.793       375
+weighted avg      0.823     0.819     0.820       375
+
+confusion matrix [rows=true, cols=pred]:
+[[219  38]
+ [ 30  88]]
