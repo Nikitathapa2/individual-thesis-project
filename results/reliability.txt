@@ -1,0 +1,12 @@
+LABEL RELIABILITY - independent blind re-annotation
+Sample: 120 comments drawn at random (seed 7) from the 2,000 labelled set.
+A second, independent labelling pass was made from the comment text alone,
+blind to the stored labels, using the Appendix B rules. Agreement with the
+stored labels was then measured.
+
+Raw agreement : 0.925
+Cohen's kappa : 0.810
+Stored protest rate: 28.3%   Re-annotation protest rate: 25.8%
+Confusion (rows=stored, cols=re-annotation):
+[[83  3]
+ [ 6 28]]

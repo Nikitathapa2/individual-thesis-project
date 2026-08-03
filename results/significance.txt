@@ -1,0 +1,17 @@
+STATISTICAL SIGNIFICANCE OF THE MODEL COMPARISON
+Test set: 375 comments (118 protest).
+
+=== Protest-F1 with bootstrap 95% CI (5,000 resamples) ===
+  Baseline  F1 = 0.777   95% CI [0.714, 0.833]
+  MuRIL     F1 = 0.742   95% CI [0.677, 0.802]
+  XLM-R     F1 = 0.721   95% CI [0.652, 0.783]
+
+=== McNemar exact test (paired errors on the same 375 comments) ===
+  b = first-model-right/second-wrong, c = first-wrong/second-right
+  Baseline  vs MuRIL    b=28  c=23   p = 0.576  -> NOT significant (p >= 0.05)
+  Baseline  vs XLM-R    b=29  c=15   p = 0.049  -> significant
+  MuRIL     vs XLM-R    b=30  c=21   p = 0.262  -> NOT significant (p >= 0.05)
+
+Interpretation: the bootstrap CIs overlap heavily and no McNemar
+test reaches p < 0.05, so the differences between the three models
+are not statistically significant on this test set.

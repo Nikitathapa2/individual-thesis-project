@@ -76,3 +76,23 @@ alone and compared against the stored labels:
 Preprocessing normalises the text (URLs, repeated characters, casing) and makes
 a **stratified** 70/15/15 split — 1,750 train / 375 validation / 375 test —
 with the test set untouched until the final evaluation.
+
+## 3 &nbsp;·&nbsp; Models
+
+```powershell
+python src/05_train_baseline.py
+python src/06_train_transformer.py
+python src/08_significance.py
+```
+
+Three classifiers, same splits, same metric:
+
+- **Baseline** — TF-IDF (word + char n-grams) + Logistic Regression.
+- **MuRIL** (`google/muril-base-cased`) — pre-trained on 17 Indian languages
+  *including transliterated text*, which is exactly the register of this corpus.
+- **XLM-R** (`xlm-roberta-base`) — 100-language baseline for comparison.
+
+Both transformers fine-tune on a 6 GB laptop GPU: **Adafactor** replaces AdamW
+(a fraction of the optimiser state, which is what lets the 270M-parameter XLM-R
+fit at all), VRAM is capped at 70%, and label smoothing keeps the model from
+collapsing to 0/1 outputs so the dashboard can show *graded* probabilities.
