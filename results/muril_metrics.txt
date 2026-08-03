@@ -1,0 +1,30 @@
+TRANSFORMER: google/muril-base-cased
+train size = 1750
+
+=== VALIDATION (F1 = 0.720) ===
+              precision    recall  f1-score   support
+
+ Non-Protest      0.862     0.899     0.880       257
+     Protest      0.757     0.686     0.720       118
+
+    accuracy                          0.832       375
+   macro avg      0.809     0.793     0.800       375
+weighted avg      0.829     0.832     0.830       375
+
+confusion matrix [rows=true, cols=pred]:
+[[231  26]
+ [ 37  81]]
+
+=== TEST (F1 = 0.742) ===
+              precision    recall  f1-score   support
+
+ Non-Protest      0.875     0.899     0.887       257
+     Protest      0.766     0.720     0.742       118
+
+    accuracy                          0.843       375
+   macro avg      0.820     0.810     0.815       375
+weighted avg      0.841     0.843     0.841       375
+
+confusion matrix [rows=true, cols=pred]:
+[[231  26]
+ [ 33  85]]

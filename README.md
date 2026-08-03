@@ -76,3 +76,53 @@ alone and compared against the stored labels:
 Preprocessing normalises the text (URLs, repeated characters, casing) and makes
 a **stratified** 70/15/15 split — 1,750 train / 375 validation / 375 test —
 with the test set untouched until the final evaluation.
+
+## 3 &nbsp;·&nbsp; Models
+
+```powershell
+python src/05_train_baseline.py
+python src/06_train_transformer.py
+python src/08_significance.py
+```
+
+Three classifiers, same splits, same metric:
+
+- **Baseline** — TF-IDF (word + char n-grams) + Logistic Regression.
+- **MuRIL** (`google/muril-base-cased`) — pre-trained on 17 Indian languages
+  *including transliterated text*, which is exactly the register of this corpus.
+- **XLM-R** (`xlm-roberta-base`) — 100-language baseline for comparison.
+
+Both transformers fine-tune on a 6 GB laptop GPU: **Adafactor** replaces AdamW
+(a fraction of the optimiser state, which is what lets the 270M-parameter XLM-R
+fit at all), VRAM is capped at 70%, and label smoothing keeps the model from
+collapsing to 0/1 outputs so the dashboard can show *graded* probabilities.
+
+### Results
+
+Protest-class F1 on the held-out test set (375 comments, 118 protest):
+
+| Model | Test F1 | Precision | Recall | Accuracy | 95% CI (bootstrap) |
+|---|:--:|:--:|:--:|:--:|:--:|
+| **TF-IDF + Logistic Regression** | **0.777** | 0.758 | 0.797 | 0.856 | [0.714, 0.833] |
+| MuRIL (deployed) | 0.742 | 0.766 | 0.720 | 0.843 | [0.677, 0.802] |
+| XLM-R | 0.721 | 0.698 | 0.746 | 0.819 | [0.652, 0.783] |
+
+**The honest reading:** the classical baseline scores highest, and on a test set
+this size the gaps are mostly noise. McNemar's exact test on paired errors gives
+p = 0.576 (baseline vs MuRIL) and p = 0.262 (MuRIL vs XLM-R) — neither
+significant — while baseline vs XLM-R lands at p = 0.049, barely under the line.
+All three bootstrap CIs overlap heavily.
+
+MuRIL is the **deployed** model despite not topping the table: its transliterated
+pre-training generalises to unseen Romanized spellings that a TF-IDF vocabulary
+simply has no entry for, which is what the live classifier and the news pipeline
+actually face. That is a stated engineering trade-off, not a claim of superiority.
+
+| | |
+|---|---|
+| ![Model comparison](results/model_comparison.png) | ![Dataset funnel](results/dataset_funnel.png) |
+| ![Timeline](results/timeline.png) | ![Top keywords](results/top_keywords.png) |
+
+Applied to all 13,301 comments, **30.3%** classify as protest discourse, with
+*corruption*, *government*, *social media* and *ban* dominating the protest-side
+keyword distribution.
