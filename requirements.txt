@@ -18,3 +18,7 @@ matplotlib>=3.7
 seaborn>=0.12
 plotly>=5.18
 streamlit>=1.30
+
+# Stage 8 - FastAPI backend (dashboard API)
+fastapi>=0.110
+uvicorn>=0.29
