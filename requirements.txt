@@ -22,3 +22,8 @@ streamlit>=1.30
 # Stage 8 - FastAPI backend (dashboard API)
 fastapi>=0.110
 uvicorn>=0.29
+
+# Stage 8 - authentication (local MongoDB user store)
+pymongo>=4.6         # MongoDB driver (users + sessions in the `sentira` DB)
+bcrypt>=4.1          # password hashing
+# Requires a local MongoDB server running on mongodb://localhost:27017
