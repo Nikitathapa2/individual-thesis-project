@@ -126,3 +126,20 @@ actually face. That is a stated engineering trade-off, not a claim of superiorit
 Applied to all 13,301 comments, **30.3%** classify as protest discourse, with
 *corruption*, *government*, *social media* and *ban* dominating the protest-side
 keyword distribution.
+
+## 4 &nbsp;·&nbsp; Dashboard
+
+A React (Vite) frontend on a FastAPI backend, with MongoDB-backed accounts.
+
+| View | What it shows |
+|---|---|
+| **Live classifier** | Type any comment, get MuRIL's protest probability in real time |
+| **Overview** | Corpus totals, monthly protest timeline, probability distribution |
+| **Browse comments** | Search, filter and sort all 13,301 classified comments |
+| **Insights** | Per-video breakdowns and protest-keyword analysis |
+| **Models** | Full metric reports for all three models, side by side |
+
+Auth is bcrypt-hashed with opaque bearer-token sessions in MongoDB; the seeded
+analyst account is configured entirely through `.env` (see
+[Configuration](#configuration)). The original Streamlit prototype is kept at
+`app/app.py`.
