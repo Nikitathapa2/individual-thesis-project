@@ -27,3 +27,10 @@ uvicorn>=0.29
 pymongo>=4.6         # MongoDB driver (users + sessions in the `sentira` DB)
 bcrypt>=4.1          # password hashing
 # Requires a local MongoDB server running on mongodb://localhost:27017
+
+# Stage 9 - automated news pipeline
+requests>=2.31       # NewsAPI + RSS fetching
+feedparser>=6.0      # RSS / Google News parsing
+apscheduler>=3.10    # background fetch scheduler
+# Classification uses the local MuRIL model (torch + transformers, already above).
+# The SQLite DB uses stdlib sqlite3 — no extra dependency.
