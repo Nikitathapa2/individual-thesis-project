@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   ScanSearch, LayoutDashboard, ListFilter, Clapperboard, Cpu,
+  Newspaper, Map, BarChart3, Workflow,
 } from 'lucide-react'
 
 import Sidebar from './components/Sidebar'
@@ -15,11 +16,19 @@ import Overview from './views/Overview'
 import Browse from './views/Browse'
 import Insights from './views/Insights'
 import Models from './views/Models'
+import NewsFeed from './views/NewsFeed'
+import ProtestMap from './views/ProtestMap'
+import NewsInsights from './views/NewsInsights'
+import Pipeline from './views/Pipeline'
 import Login from './views/Login'
 import Signup from './views/Signup'
 import Profile from './views/Profile'
 
 const NAV = [
+  { id: 'news', label: 'News feed', icon: Newspaper, view: NewsFeed, group: 'Live news' },
+  { id: 'map', label: 'Protest map', icon: Map, view: ProtestMap, group: 'Live news' },
+  { id: 'news-insights', label: 'News insights', icon: BarChart3, view: NewsInsights, group: 'Live news' },
+  { id: 'pipeline', label: 'Pipeline', icon: Workflow, view: Pipeline, group: 'Live news' },
   { id: 'classify', label: 'Live classifier', icon: ScanSearch, view: LiveClassifier, group: 'Comment study' },
   { id: 'overview', label: 'Overview', icon: LayoutDashboard, view: Overview, group: 'Comment study' },
   { id: 'browse', label: 'Browse comments', icon: ListFilter, view: Browse, group: 'Comment study' },
@@ -28,7 +37,7 @@ const NAV = [
 ]
 
 function Dashboard() {
-  const [active, setActive] = useState('overview')
+  const [active, setActive] = useState('news')
   const [paletteOpen, setPaletteOpen] = useState(false)
   const { theme, toggle } = useTheme()
 
@@ -64,7 +73,7 @@ function Dashboard() {
 
           <div className="viewport">
             <div className="view-wrap" key={active}>
-              <View onBack={() => setActive('overview')} />
+              <View onBack={() => setActive('news')} />
             </div>
           </div>
         </div>

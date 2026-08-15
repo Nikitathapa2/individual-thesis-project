@@ -143,3 +143,25 @@ Auth is bcrypt-hashed with opaque bearer-token sessions in MongoDB; the seeded
 analyst account is configured entirely through `.env` (see
 [Configuration](#configuration)). The original Streamlit prototype is kept at
 `app/app.py`.
+
+## 5 &nbsp;·&nbsp; Automated news pipeline
+
+The trained classifier is also pointed at live news, turning a static thesis
+artefact into a running monitor. Full reference:
+[`docs/NEWS_PIPELINE.md`](docs/NEWS_PIPELINE.md).
+
+```powershell
+python -m news.pipeline    # one manual pass: ingest → classify → extract
+```
+
+| Stage | What happens |
+|---|---|
+| **Ingest** | RSS / Google News (no key) + NewsAPI (optional key), de-duplicated by URL *and* content hash |
+| **Classify** | MuRIL score blended 60/40 with a protest lexicon; falls back to lexicon-only if the model is unavailable |
+| **Extract** | Rule + gazetteer extraction of location (with coordinates), date, parties, organisations, participant counts, protest type, main issue and violence level |
+| **Store** | SQLite: `articles`, `sources`, `classifications`, `protest_events`, `processing_logs`, `pipeline_runs` |
+| **Schedule** | APScheduler runs the whole chain every 20 minutes, auto-started with the API |
+
+13 endpoints under `/api/news/*` (latest, protest, search, events, map,
+timeline, stats, sources, logs, runs, refresh) feed four dashboard views:
+**News feed**, **Protest map** (Leaflet), **News insights** and **Pipeline**.

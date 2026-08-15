@@ -39,7 +39,14 @@ app = FastAPI(title="Nepal Protest Monitor API")
 app.add_middleware(
     CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
-sys.path.insert(0, HERE)  # so sibling route modules are importable
+# --- automated news pipeline (Stage 9) ---------------------------------------
+# Mount the news router and start the background scheduler on startup so simply
+# running this API keeps ingesting + classifying news. Set NEWS_AUTOSTART=0 to
+# run the API without the scheduler (e.g. when running the worker separately).
+sys.path.insert(0, HERE)  # so `news_routes` (this dir) is importable
+from news_routes import router as news_router  # noqa: E402
+
+app.include_router(news_router)
 
 # --- authentication (MongoDB-backed) -----------------------------------------
 from auth_routes import init_auth  # noqa: E402
@@ -55,6 +62,25 @@ def _init_auth():
     except Exception as exc:  # never let auth setup stop the API booting
         print(f"[auth] init skipped: {exc}")
 
+
+@app.on_event("startup")
+def _start_news_scheduler():
+    if os.environ.get("NEWS_AUTOSTART", "1") != "1":
+        return
+    try:
+        from news.scheduler import start_scheduler
+        start_scheduler()
+    except Exception as exc:  # never let the scheduler stop the API booting
+        print(f"[news] scheduler not started: {exc}")
+
+
+@app.on_event("shutdown")
+def _stop_news_scheduler():
+    try:
+        from news.scheduler import shutdown_scheduler
+        shutdown_scheduler()
+    except Exception:
+        pass
 
 # --- lazy-loaded singletons ---------------------------------------------------
 _state = {}
