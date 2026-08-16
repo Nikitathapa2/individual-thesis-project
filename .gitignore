@@ -10,6 +10,20 @@ credentials.json
 service-account*.json
 
 # ---------------------------------------------------------------------------
+# Thesis write-up - kept out of the code repository
+# ---------------------------------------------------------------------------
+thesis/
+Thesis/
+THESIS/
+*.docx
+*.doc
+*.odt
+~$*
+*.aux
+*.toc
+*.synctex.gz
+
+# ---------------------------------------------------------------------------
 # Trained model weights - ~2 GB, and GitHub rejects any file over 100 MB.
 # Re-create with: python src/06_train_transformer.py
 # ---------------------------------------------------------------------------
@@ -65,3 +79,13 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# ---------------------------------------------------------------------------
+# Runtime output (the news DB itself is committed; its journals are not)
+# ---------------------------------------------------------------------------
+*.log
+logs/
+*.db-journal
+*.db-wal
+*.db-shm
+data/news/*.db-*

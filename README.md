@@ -235,3 +235,22 @@ python -m news.pipeline    # one manual pass: ingest → classify → extract
 13 endpoints under `/api/news/*` (latest, protest, search, events, map,
 timeline, stats, sources, logs, runs, refresh) feed four dashboard views:
 **News feed**, **Protest map** (Leaflet), **News insights** and **Pipeline**.
+
+## Configuration
+
+All settings live in [`src/config.py`](src/config.py) (thesis pipeline) and
+[`news/config.py`](news/config.py) (news pipeline). Secrets never do — they are
+read from the environment, loaded from a git-ignored `.env`. Copy
+[`.env.example`](.env.example) to get started.
+
+| Variable | Used by | Default |
+|---|---|---|
+| `YOUTUBE_API_KEY` | Stage 1 collection | *(required to re-collect)* |
+| `NEWSAPI_KEY` | News ingestion | *(empty → RSS-only)* |
+| `MONGO_URI` | Dashboard auth | `mongodb://localhost:27017` |
+| `SENTIRA_DB` | Dashboard auth | `sentira` |
+| `SENTIRA_DEFAULT_EMAIL` / `_PASSWORD` / `_NAME` | Seeded analyst account | *(empty → no seed)* |
+| `NEWS_FETCH_INTERVAL` | Scheduler | `20` (minutes) |
+| `NEWS_PROTEST_THRESHOLD` | Classification | `0.5` |
+| `NEWS_MAX_PER_RUN` | Pipeline | `120` |
+| `NEWS_AUTOSTART` | API startup | `1` |
