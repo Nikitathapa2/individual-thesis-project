@@ -7,6 +7,20 @@ media text — and monitoring Nepali protest news as it breaks.**
 
 </div>
 
+<div align="center">
+
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
+![Transformers](https://img.shields.io/badge/Transformers-MuRIL%20%7C%20XLM--R-FFD21E?style=flat-square)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.110-009688?style=flat-square&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-Vite-61DAFB?style=flat-square&logo=react&logoColor=black)
+![SQLite](https://img.shields.io/badge/SQLite-news%20store-003B57?style=flat-square&logo=sqlite&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-auth-47A248?style=flat-square&logo=mongodb&logoColor=white)
+
+</div>
+
+---
+
 ## Overview
 
 Nepali social media is not written in Nepali script. It is written in
@@ -98,6 +112,37 @@ nepal-protest/
 ├── results/                 metrics, significance tests, figures
 └── docs/NEWS_PIPELINE.md    news pipeline architecture reference
 ```
+
+## Quickstart
+
+```powershell
+git clone <your-repo-url> && cd nepal-protest
+pip install -r requirements.txt
+
+# CUDA build of torch (needed only to re-train stages 5–6)
+pip install torch --index-url https://download.pytorch.org/whl/cu121
+
+copy .env.example .env      # then fill in the values you need
+```
+
+Run the dashboard — two terminals, both from `nepal-protest/`:
+
+```powershell
+# 1 · backend (loads MuRIL, serves :8000, starts the 20-min news scheduler)
+python -m uvicorn app.api.main:app --port 8000
+
+# 2 · frontend (Vite dev server on :5173, proxies /api to :8000)
+npm --prefix app/web install
+npm --prefix app/web run dev
+```
+
+Then open <http://localhost:5173>.
+
+> **Note** &nbsp;`models/` is git-ignored — the two fine-tuned checkpoints are
+> ~2 GB and exceed GitHub's 100 MB per-file limit. Re-create them with
+> `python src/06_train_transformer.py`, or point `MODEL_DIR` at your own copy.
+> Everything else (data, splits, predictions, metrics) is committed, so the
+> dashboard's comment views work straight after clone.
 
 ## 1 &nbsp;·&nbsp; Data collection & cleaning
 
@@ -254,3 +299,41 @@ read from the environment, loaded from a git-ignored `.env`. Copy
 | `NEWS_PROTEST_THRESHOLD` | Classification | `0.5` |
 | `NEWS_MAX_PER_RUN` | Pipeline | `120` |
 | `NEWS_AUTOSTART` | API startup | `1` |
+
+## Development history
+
+Built over five sprints, each on its own branch and merged into `main` with
+`--no-ff` so the sprint boundaries stay visible in the graph.
+
+| Sprint | Branch | Focus |
+|:--:|---|---|
+| 1 | `sprint/1-data-collection` | YouTube collection (2020–2024 + 2025 wave), cleaning, off-topic filtering |
+| 2 | `sprint/2-annotation` | Resumable annotation tool, 2,500 labels, normalisation, stratified splits |
+| 3 | `sprint/3-modelling` | Baseline, MuRIL & XLM-R fine-tuning, significance testing, figures |
+| 4 | `sprint/4-dashboard` | FastAPI backend, React dashboard, MongoDB auth |
+| 5 | `sprint/5-news-pipeline` | RSS/NewsAPI ingestion, event extraction, scheduler, live news views |
+
+```powershell
+git log --oneline --graph --first-parent main    # sprint-level history
+git log --oneline sprint/3-modelling             # commits within a sprint
+```
+
+## Data & ethics
+
+Comments were collected through the official YouTube Data API from **public**
+videos, and are used here for non-commercial academic research into protest
+discourse. Files under `data/` retain the `author` display name that the API
+returns; no attempt is made to identify, contact or profile any individual, and
+no private or restricted content is included. Annotation labels describe
+**text**, not people — a comment labelled *Protest* is a statement about that
+sentence, not about whoever wrote it.
+
+If you fork this repository for your own work, treat `data/` accordingly.
+
+## License
+
+Released under the MIT License — see [`LICENSE`](LICENSE).
+
+Model weights are **not** included and remain under their original licenses:
+[`google/muril-base-cased`](https://huggingface.co/google/muril-base-cased) and
+[`xlm-roberta-base`](https://huggingface.co/xlm-roberta-base).
