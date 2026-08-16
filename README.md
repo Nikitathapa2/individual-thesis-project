@@ -29,6 +29,76 @@ historical comment corpus and over a live news feed.
 | **Live monitor** | RSS + NewsAPI ingested every 20 min, auto-classified, geocoded and mapped |
 | **Coverage** | 2020–2024 protest cycles **and** the September 2025 Gen-Z uprising |
 
+## Architecture
+
+```mermaid
+flowchart TD
+    subgraph S1["1 · Collect"]
+        YT["YouTube Data API v3"] --> RAW[("raw_comments.csv<br/>18,306")]
+    end
+
+    subgraph S2["2 · Clean & annotate"]
+        RAW --> CLN[("clean_comments.csv<br/>13,301")]
+        CLN --> LAB[("labeled.csv<br/>2,500")]
+        LAB --> SPL[("train / val / test<br/>1,750 / 375 / 375")]
+    end
+
+    subgraph S3["3 · Model"]
+        SPL --> BASE["TF-IDF + LogReg"]
+        SPL --> MUR["MuRIL (fine-tuned)"]
+        SPL --> XLM["XLM-R (fine-tuned)"]
+        BASE & MUR & XLM --> SIG["McNemar + bootstrap CIs"]
+    end
+
+    subgraph S4["4 · Serve"]
+        MUR --> API["FastAPI"]
+        CLN --> PRED[("all_predictions.csv")]
+        PRED --> API
+        API --> WEB["React dashboard"]
+    end
+
+    subgraph S5["5 · Live news"]
+        RSS["RSS / Google News"] --> ING["ingest → dedupe"]
+        NAPI["NewsAPI"] --> ING
+        ING --> DB[("SQLite")]
+        DB --> CLS["MuRIL + lexicon blend"]
+        CLS --> EXT["event extraction<br/>location · date · parties · violence"]
+        EXT --> DB
+        DB --> API
+    end
+```
+
+## Repository layout
+
+```
+nepal-protest/
+├── src/                     numbered, run-in-order pipeline
+│   ├── config.py            every setting: keys, paths, limits, hyper-parameters
+│   ├── 01_collect_youtube.py    2020–2024 comment collection
+│   ├── 01b_collect_2025.py      2025 Gen-Z uprising collection + merge
+│   ├── 02_clean.py              dedupe, off-topic and emoji-only filtering
+│   ├── 03_label.py              resumable CLI annotation helper
+│   ├── 04_preprocess.py         normalisation + stratified splits
+│   ├── 05_train_baseline.py     TF-IDF + Logistic Regression
+│   ├── 06_train_transformer.py  MuRIL / XLM-R fine-tuning
+│   ├── 07_analyze.py            corpus-wide inference, timeline, keywords
+│   ├── 08_significance.py       McNemar test + bootstrap CIs
+│   └── make_figures.py          thesis charts
+├── news/                    automated news pipeline (Stage 9)
+│   ├── sources/             RSS + NewsAPI providers behind one interface
+│   ├── processing/          clean · classify · extract
+│   ├── db.py                SQLite schema
+│   ├── pipeline.py          ingest → classify → extract orchestration
+│   └── scheduler.py         APScheduler background worker
+├── app/
+│   ├── api/                 FastAPI: predictions, classifier, news, auth
+│   ├── web/                 React + Vite dashboard
+│   └── app.py               original Streamlit prototype
+├── data/                    raw → clean → labelled → splits
+├── results/                 metrics, significance tests, figures
+└── docs/NEWS_PIPELINE.md    news pipeline architecture reference
+```
+
 ## 1 &nbsp;·&nbsp; Data collection & cleaning
 
 ```powershell
